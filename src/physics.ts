@@ -3,6 +3,7 @@ import { solids } from './arena'
 import { V, Vec, clamp } from './geometry'
 
 export const tick = 1 / 128
+export const fuse = 1.6
 export const unit = 40
 export function body(p = new V()) {
   return { p, v: new V(), ground: true, duck: 0, hp: 100, armor: 100, blind: 0 }

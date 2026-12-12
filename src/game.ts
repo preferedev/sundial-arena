@@ -6,6 +6,7 @@ import {
   body,
   clear,
   eye,
+  fuse,
   hit,
   move,
   navigation,
@@ -322,7 +323,7 @@ export class Game {
     const mesh = new T.Mesh(canister, canColors[this.id - 5])
     mesh.position.copy(p)
     this.world.add(mesh)
-    this.projectiles.push({ p, v, id: this.id, mesh, life: 1.6 })
+    this.projectiles.push({ p, v, id: this.id, mesh, life: fuse })
     click()
     this.cooldown = 0.55
     this.swap = 0.33

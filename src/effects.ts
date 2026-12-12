@@ -1,6 +1,6 @@
 import * as T from 'three'
 import { V, Vec } from './geometry'
-import { toss } from './physics'
+import { fuse, tick, toss } from './physics'
 
 const ball = new T.SphereGeometry(1, 8, 6)
 const casing = new T.CylinderGeometry(0.015, 0.015, 0.067, 8)
@@ -27,16 +27,16 @@ export class Effects {
     this.path.renderOrder = 9
     this.path.geometry.setAttribute(
       'position',
-      new T.Float32BufferAttribute(new Float32Array(81 * 3), 3),
+      new T.Float32BufferAttribute(new Float32Array((Math.ceil(fuse / tick) + 1) * 3), 3),
     )
   }
   preview(origin: Vec, v: Vec) {
     this.path.visible = true
     const pos = this.path.geometry.attributes.position
     const p = origin.clone()
-    for (let i = 0; i <= 80; i++) {
+    for (let i = 0; i < pos.count; i++) {
       pos.setXYZ(i, p.x, p.y, p.z)
-      toss(p, v, 0.02)
+      if (i + 1 < pos.count) toss(p, v, tick)
     }
     pos.needsUpdate = true
     this.path.computeLineDistances()
