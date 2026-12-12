@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#10202c" />
+    <link rel="icon" href="data:," />
+    <title>Sundial Arena</title>
+  </head>
+  <body>
+    <canvas id="game"></canvas>
+    <div id="edges"></div>
+    <div id="scope"></div>
+    <div id="hud">
+      <div id="map">
+        <canvas width="380" height="380" id="radar"></canvas>
+        <div id="place"></div>
+      </div>
+      <div id="top">
+        <div id="stats"></div>
+        <div id="mission"></div>
+      </div>
+      <div id="tools">
+        <button id="modes"><i class="grid"></i><span id="mode"></span><i class="down"></i></button>
+        <button id="settings" aria-label="Settings"><i class="sliders"></i></button>
+      </div>
+      <div id="perf"></div>
+      <div id="feed"></div>
+      <div id="cross"><i></i><i></i><i></i><i></i></div>
+      <div id="marker"></div>
+      <div id="action"></div>
+      <div id="outcome"></div>
+      <div id="belt"></div>
+      <div id="vitals">
+        <div id="cash"></div>
+        <div class="row">
+          <div><i class="plus"></i><strong id="health">100</strong></div>
+          <div><i class="armor"></i><strong id="armor">100</strong></div>
+        </div>
+        <div class="meter"><div id="life"></div></div>
+      </div>
+      <button id="buy"><kbd>B</kbd> Loadout</button>
+      <div id="ammo">
+        <div id="gear"></div>
+        <div id="count"></div>
+      </div>
+      <div id="start">
+        <button id="play"><i class="play"></i><span id="cta">Enter range</span></button>
+        <div id="hint">Click to capture mouse &nbsp; / &nbsp; Esc to pause</div>
+      </div>
+    </div>
+    <div id="white"></div>
+    <div id="veil" hidden>
+      <main>
+        <header>
+          <div class="brand"><i class="sun"></i> Sundial <b>Arena</b></div>
+          <button id="close" aria-label="Close">×</button>
+        </header>
+        <nav>
+          <button data-tab="match">Mode</button><button data-tab="shop">Loadout</button
+          ><button data-tab="options">Settings</button><button data-tab="keys">Controls</button>
+        </nav>
+        <section id="match">
+          <div id="choices"></div>
+          <div class="line">
+            Team size
+            <div><button id="duo">2 vs 2</button><button id="squad">5 vs 5</button></div>
+          </div>
+          <button id="begin" class="yellow">Start session</button>
+        </section>
+        <section id="shop">
+          <div class="line">Equipment <b id="bank"></b></div>
+          <div id="catalog"></div>
+          <p id="info"></p>
+        </section>
+        <section id="options">
+          <div class="line">
+            Mouse sensitivity
+            <input id="sens" type="number" min="0.05" max="12" value="1.6" step=".05" />
+          </div>
+          <div class="line">
+            Mouse DPI <input id="dpi" type="number" min="100" max="32000" step="100" value="800" />
+          </div>
+          <p id="cm"></p>
+          <div class="line">Crosshair color <input type="color" id="color" value="#74ffe2" /></div>
+          <div class="line">
+            Length <input type="range" id="length" min="2" max="20" value="8" />
+          </div>
+          <div class="line">Gap <input type="range" id="gap" min="1" max="14" value="4" /></div>
+          <div class="line">
+            Thickness <input type="range" id="width" min="1" max="5" value="2" />
+          </div>
+          <div id="sample"></div>
+        </section>
+        <section id="keys">
+          <div class="line">Move · walk · crouch · jump <b>WASD · Shift · C / Ctrl · Space</b></div>
+          <div class="line">Fire · cycle focus zoom <b>Left · right click</b></div>
+          <div class="line">Pulse · quiet · focus · sidearm · blade <b>1 – 5</b></div>
+          <div class="line">Smoke · burst · flash <b>6 · 7 · 8</b></div>
+          <div class="line">Throw · underhand · jump throw <b>Left · right click · J</b></div>
+          <div class="line">Reload · inspect · last slot <b>R · F · Q</b></div>
+          <div class="line">Arm / disarm relay <b>Hold E</b></div>
+          <div class="line">Loadout · modes · pause <b>B · M · Esc</b></div>
+        </section>
+      </main>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
