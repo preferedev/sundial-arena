@@ -178,14 +178,26 @@ export class Mist {
     }
   }
   obscures(p: Vec, q: Vec) {
-    const line = new T.Line3(p, q)
+    const sight = new T.Ray(p, q.clone().sub(p).normalize())
+    const length = p.distanceTo(q)
     return this.clouds.some((c) => {
       if (c.blast > 0.18 || c.age < 0.6 || c.age > 16) return false
-      const nearest = line.closestPointToPoint(c.center, true, new V())
-      if (c.center.distanceTo(nearest) > 2.56) return false
-      return !c.radii.some(
-        (r, i) => r > 0.12 && new T.Ray(c.starts[i], c.dirs[i]).distanceToPoint(nearest) < r * 0.6,
-      )
+      const offset = c.center.clone().sub(p)
+      const along = offset.dot(sight.direction)
+      const chordSq = 2.56 ** 2 - offset.lengthSq() + along * along
+      if (chordSq <= 0) return false
+      const halfChord = Math.sqrt(chordSq)
+      const enter = Math.max(0, along - halfChord)
+      const leave = Math.min(length, along + halfChord)
+      if (enter >= leave) return false
+      // A straight passage must cover both ends of the visible chord.
+      const start = sight.at(enter, new V())
+      const end = sight.at(leave, new V())
+      return !c.radii.some((r, i) => {
+        if (r <= 0.12) return false
+        const hole = new T.Ray(c.starts[i], c.dirs[i])
+        return hole.distanceToPoint(start) < r * 0.6 && hole.distanceToPoint(end) < r * 0.6
+      })
     })
   }
   update(dt: number) {
