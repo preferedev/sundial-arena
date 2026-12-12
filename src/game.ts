@@ -261,16 +261,16 @@ export class Game {
   }
   buy(id: number) {
     if (this.result) return false
+    if (this.owned[id]) {
+      this.switch(id)
+      return true
+    }
     const cost = id === 8 ? 600 : gear[id].cost
     if (this.cash < cost && !this.practice) return false
     if (id === 8) {
       if (this.player.armor >= 100) return false
       this.player.armor = 100
     } else {
-      if (this.owned[id]) {
-        this.switch(id)
-        return true
-      }
       this.owned[id] = true
       this.ammo[id] = gear[id].mag
       this.switch(id)
