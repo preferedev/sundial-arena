@@ -342,6 +342,11 @@ el('begin').onclick = () => {
 }
 function catalog() {
   el('bank').textContent = game.practice ? 'Free practice' : '$ ' + game.cash
+  if (game.result) {
+    el('catalog').replaceChildren()
+    el('info').textContent = 'Round over. Press B to return and shop in the next round.'
+    return
+  }
   el('info').textContent = 'Select an item to equip it. Press B to return.'
   el('catalog').replaceChildren(
     ...[...gear, { name: 'Shield', kind: 'Refill', cost: 600 }].map((g, i) => {

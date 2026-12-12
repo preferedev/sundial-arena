@@ -260,6 +260,7 @@ export class Game {
     this.noticeTime = 1.6
   }
   buy(id: number) {
+    if (this.result) return false
     const cost = id === 8 ? 600 : gear[id].cost
     if (this.cash < cost && !this.practice) return false
     if (id === 8) {
