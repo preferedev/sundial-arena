@@ -144,7 +144,7 @@ export function equipment(parent: T.Scene, id: number) {
     } else {
       box(0, 0.092, 0.043, 0.1, 0.026, 0.05, ink)
       for (const s of [-1, 1]) box(0.04 * s, 0.11, 0.041, 0.019, 0.035, 0.049, ink)
-      box(0, 0.097, -length + 0.047, 0.017, 0.061, 0.027, ink)
+      box(0, 0.076, -length + 0.047, 0.021, 0.095, 0.027, ink)
       box(0, 0.122, -length + 0.047, 0.018, 0.014, 0.028, aqua, glow)
     }
   } else if (id === 4) {

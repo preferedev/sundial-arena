@@ -9,6 +9,8 @@ function volume(center: Vec) {
     data = new Uint8Array(n ** 3),
     queue: number[] = []
   const p = new V()
+  const bounds = new T.Box3().setFromCenterAndSize(center, new V(8, 8, 8))
+  const nearby = solids.filter((box) => bounds.intersectsBox(box))
   let nearest = Infinity,
     start = 0
   for (let i = 0; i < data.length; i++) {
@@ -16,7 +18,7 @@ function volume(center: Vec) {
       .multiplyScalar(8 / n)
       .subScalar(4)
       .add(center)
-    if (solids.some((box) => box.containsPoint(p))) data[i] = 255
+    if (nearby.some((box) => box.containsPoint(p))) data[i] = 255
     else {
       const d = p.distanceToSquared(center)
       if (d < nearest) {
@@ -148,6 +150,17 @@ class Cloud {
     this.mesh.position.copy(center)
     scene.add(this.mesh)
   }
+  reset(p: Vec) {
+    this.center.copy(p)
+    this.mesh.position.copy(p)
+    this.radii.fill(0)
+    this.age = this.blast = this.next = 0
+    this.material.uniforms.age.value = 0
+    this.material.uniforms.blast.value = 1
+    this.cells.dispose()
+    this.cells = volume(p)
+    this.material.uniforms.cells.value = this.cells
+  }
   dispose() {
     this.mesh.removeFromParent()
     this.material.dispose()
@@ -156,6 +169,8 @@ class Cloud {
 }
 export class Mist {
   clouds: Cloud[] = []
+  // Retain one compiled material across effects to avoid shader stalls mid-round.
+  private idle?: Cloud
   scene = new T.Scene()
   target = new T.WebGLRenderTarget(1, 1, { depthTexture: new T.DepthTexture(1, 1) })
   plane = new T.Mesh(
@@ -165,7 +180,15 @@ export class Mist {
   ortho = new T.OrthographicCamera(-1, 1, 1, -1, 0, 2)
   add(p: Vec, camera: T.Camera) {
     if (this.clouds.length === 4) this.clouds.shift()!.dispose()
-    this.clouds.push(new Cloud(p.clone().add(new V(0, 1.23, 0)), this.scene, this.target, camera))
+    const center = p.clone().add(new V(0, 1.23, 0))
+    if (this.idle) {
+      this.idle.reset(center)
+      this.scene.add(this.idle.mesh)
+      this.clouds.push(this.idle)
+      this.idle = undefined
+    } else {
+      this.clouds.push(new Cloud(center, this.scene, this.target, camera))
+    }
   }
   carve(ray: T.Ray, distance: number) {
     for (const c of this.clouds) {
@@ -207,7 +230,13 @@ export class Mist {
       c.material.uniforms.age.value = c.age
       c.material.uniforms.blast.value = 1 - T.MathUtils.smoothstep(c.blast, 0, 0.35)
       for (let i = 0; i < 6; i++) c.radii[i] = Math.max(0, c.radii[i] - 0.54 * dt)
-      if (c.age >= 17) c.dispose()
+      if (c.age >= 17) {
+        if (this.idle) c.dispose()
+        else {
+          c.mesh.removeFromParent()
+          this.idle = c
+        }
+      }
     }
     this.clouds = this.clouds.filter((c) => c.age < 17)
   }

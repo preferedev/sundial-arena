@@ -659,6 +659,10 @@ export class Game {
       -0.196 - drop + Math.sin(this.time * 16) * bob + flip * 0.08,
       -0.432 + this.recoil * 1.2 + bolt * 0.068,
     )
+    if (this.id === 2) {
+      model.position.z -= 0.12
+      model.position.y -= 0.088
+    }
     model.rotation.set(
       0.057 + this.recoil * 4 - bolt * 0.25,
       0.158 + flip * 0.66,

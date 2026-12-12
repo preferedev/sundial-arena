@@ -399,6 +399,22 @@ for (const key of settings) {
   }
 }
 prefs()
+
+// Submit both render paths before play so the first shot and cloud reuse GPU programs.
+function warmup() {
+  const origin = new T.Vector3(0, 1, 0)
+  game.fx.eject(origin, new T.Vector3())
+  game.fx.spark(origin, 1)
+  mist.add(new T.Vector3(), camera)
+  mist.update(1)
+  mist.render(renderer, world, camera)
+  mist.update(20)
+  game.fx.update(3)
+  mist.render(renderer, world, camera)
+  renderer.clearDepth()
+  renderer.render(hands, lens)
+}
+warmup()
 let last = performance.now(),
   acc = 0,
   frames = 0,

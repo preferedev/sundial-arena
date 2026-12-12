@@ -102,6 +102,7 @@ button:active {
   filter: drop-shadow(0 4px 9px #12203566);
 }
 #place {
+  white-space: nowrap;
   display: inline-block;
   background: #0b1927be;
   border-radius: 3px;
@@ -612,6 +613,8 @@ main {
   width: min(580px, 94vw);
   max-height: 94vh;
   overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #5b7485 transparent;
   background: linear-gradient(145deg, #203441fa, #0d1924fa);
   padding: 25px 29px;
   border: 1px solid #ffffff2e;
@@ -773,5 +776,23 @@ input[type='color'] {
   }
   #ammo {
     right: 0;
+  }
+}
+
+@media (max-height: 720px) {
+  main {
+    padding: 14px 22px;
+  }
+  header {
+    margin-bottom: 8px;
+  }
+  nav {
+    margin-bottom: 6px;
+  }
+  .line {
+    padding: 8px 0;
+  }
+  .item {
+    padding: 6px 14px;
   }
 }
